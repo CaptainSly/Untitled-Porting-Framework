@@ -10,6 +10,7 @@ import org.lwjgl.system.MemoryStack;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -26,8 +27,8 @@ public class ShaderProgram implements IDisposable {
     public ShaderProgram(String shaderName) {
         shaderUniforms = new HashMap<>();
 
-        String vertexSource = null;
-        String fragmentSource = null;
+        String vertexSource;
+        String fragmentSource;
         try {
             vertexSource = FileUtils.readString(shaderName + ".vs");
             fragmentSource = FileUtils.readString(shaderName + ".fs");
@@ -80,9 +81,8 @@ public class ShaderProgram implements IDisposable {
         for (int i = 0; i < lines.length; i++) {
             String line = lines[i];
 
-            if (!line.contains(preprocessor))
-                continue;
-            else {
+            if (!line.contains(preprocessor)) {
+            } else {
 
                 String filename = line.substring(preprocessor.length(), line.length());
                 filename = filename.replace("\"", "").strip();
@@ -90,7 +90,7 @@ public class ShaderProgram implements IDisposable {
                 if (stringList.contains(filename))
                     continue;
 
-                String fileContents = Files.readString(FileUtils.resolveAssetFile(filename).toPath());
+                String fileContents = FileUtils.readString(filename);
                 stringList.add(filename);
 
                 fileContents = resolveIncludes(fileContents, stringList);

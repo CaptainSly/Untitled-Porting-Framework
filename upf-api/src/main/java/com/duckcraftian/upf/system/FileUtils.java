@@ -3,10 +3,10 @@ package com.duckcraftian.upf.system;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.charset.Charset;
-import java.nio.file.Files;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.text.Normalizer;
 import java.util.Locale;
@@ -68,35 +68,29 @@ public class FileUtils {
     }
 
     public static String readString(String fileName) throws URISyntaxException, IOException {
-        Path filePath = Path.of(fileName);
-        if (filePath.isAbsolute()) return Files.readString(filePath);
+        return new String(readBytes(fileName), StandardCharsets.UTF_8);
+    }
 
-        InputStream stream = Thread.currentThread().getContextClassLoader().getResourceAsStream(fileName);
-        if (stream == null) throw new RuntimeException("Resource Not Found: " + fileName);
-        String text = streamToString(stream);
+    public static byte[] readBytes(String name) throws IOException, URISyntaxException {
+        InputStream stream = resolveAsset(name).openStream();
+        byte[] bytes = stream.readAllBytes();
         stream.close();
-
-        return text;
+        return bytes;
     }
 
-    public static String streamToString(InputStream stream) {
-        try {
-            return new String(stream.readAllBytes(), Charset.forName("UTF-8"));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public static File resolveAssetFile(String name) throws MalformedURLException, URISyntaxException {
+        URL url = resolveAsset(name);
+        if (!url.getProtocol().equals("file"))
+            throw new RuntimeException("Asset is inside a jar, use readBytes: " + name);
+
+        return Path.of(url.toURI()).toFile();
     }
 
-    public static File getLocalFile(String fileName) throws URISyntaxException {
-        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-        URL url = classLoader.getResource(fileName);
-        Path filePath = Path.of(url.toURI());
-        return filePath.toFile();
-    }
-
-    public static File resolveAssetFile(String path) throws URISyntaxException {
-        if (Path.of(path).isAbsolute())
-            return new File(path);
-        return getLocalFile(path);
+    public static URL resolveAsset(String name) throws URISyntaxException, MalformedURLException {
+        Path path = Path.of(name);
+        if (path.isAbsolute()) return path.toUri().toURL();
+        URL url = Thread.currentThread().getContextClassLoader().getResource(name);
+        if (url == null) throw new RuntimeException("Resource Not Found: " + name);
+        return url;
     }
 }

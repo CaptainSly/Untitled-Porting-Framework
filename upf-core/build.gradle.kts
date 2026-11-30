@@ -79,7 +79,8 @@ tasks.startScripts {
     doLast {
         unixScript.writeText(
             unixScript.readText().replace("\$APP_HOME/lib/", "\$APP_HOME/bin/$engineFolder/libs/")
-                .replace("exec \"\$JAVACMD\" \"\$@\"", "cd \"\$APP_HOME/bin\"\nexec \"\$JAVACMD\" \"\$@\"")
+                .replace("exec \"\$JAVACMD\" \"\$@\"",
+                    "export SDL_VIDEO_DRIVER=\"\${SDL_VIDEO_DRIVER:-x11}\"\ncd \"\$APP_HOME/bin\"\nexec \"\$JAVACMD\" \"\$@\"")
         )
 
         windowsScript.writeText(
@@ -102,4 +103,5 @@ tasks.register<JavaExec>("runWithArgs") {
         "--enable-native-access=ALL-UNNAMED",
         "--sun-misc-unsafe-memory-access=allow"
     )
+    environment("SDL_VIDEO_DRIVER", "x11")
 }

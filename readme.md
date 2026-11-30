@@ -18,20 +18,34 @@ The Dependency Stack for UPF is:
 - GSON
 
 The following consoles are currently in active support:
-- PS1
+- PS1 (In Progress)
     - GTE, Ordering Table, Triangle Batches, PSX Texture and Quad
     - SPU ADPCM, Voices, Reverb, XA ADPCM
-    - STR Demux, MDEC, Bitstream Decoder, Movie Player
+    - STR Demux, MDEC, Bitstream Decoder
     - BIN Loader, Disc File System
+- GBA (In Progress)
+    - GBA Loader, Cart File System, LZ77
+    - PPU: palette RAM, VRAM, OAM, Per-Scanline Registers/Palette, HBlank/VCount Hooks
+    - 4bpp Text BGs (256x256), 4bpp Sprites, Windows, Blending
+    - Keyboard Input
+- PS2 (In Progress)
+    - ISO Loader, Disc File System, ELF Segment Loader
+    - DMA Source Chains, GIF Packet Parsing
+    - PARTIAL VIF and VU
+    - PARTIAL GS: Untextured Triangles, Strips, Fans
 
 The following consoles will be supported in the future:
-- PS2
-- GBA
 - GC
 - NDS
 - Wii (Potentially)
 - 3DS (Potentially)
 - PSP (Potentially)
+
+The `ps1` and `ps2` packages both contain a class called `DiscFileSystem` one takes a `BinLoader`, the other takes a `IsoLoader`. PS1 games are bin/cue files, you can ignore the cue. PS2 games are ISO files. 
+
+# TODO 
+- [] Abstract the DiscFileSystem. It's literally the same thing for both PS1/PS2, just the loader is different.
+- [] Figure out whether the Wayland Window bug is only on my machine personally, or affects everyone.
 
 # Porting
 
@@ -62,21 +76,21 @@ Run `./gradlew installDist`
 ## Run
 Run `./upf-core/build/install/<appname>/bin/<appname>`
 - The VM Commands `--enable-native-access=ALL-UNNAMED` and `--sun-misc-unsafe-memory-access=allow` are passed in for you.
-- The Framework looks inside the `<engineFolder>/data/` for the roms when utilizing the PS1 `BinLoader` and `DiscFileSystem`
+- The Framework looks inside the `<engineFolder>/data/` for the roms when utilizing `BinLoader`, `IsoLoader`, `GBALoader` and `DiscFileSystem`, `CartFileSystem`
 
 # FAQ
 
 **Q:** Does this project use AI?
 
-**A:** As an assistant only. I use Claude, but I do not allow Claude to write any code. It can provide pseudo code, but can't write to any files, nor provide compilable Java Code. The framework itself was cobbled together from a few other projects I've been working on. 
+**A:** As an assistant only. I use Claude, but I do not allow Claude to write any code, it's not allowed to touch the engine folder that contains the entire repo whatsoever, but to read for oracle testing. It can provide pseudo code, but can't write to any files, nor provide compilable Java Code. The framework itself was cobbled together from a few other projects I've been working on. Each port I write, adds on to the UPF through console hardware layers, and core/api updates. 
 
 **Q:** How do I use it? 
 
-**A:** Fork the project, and then work inside it. Create a package in the `upf-core` project, and keep all your code in there. The `Game.java` class in the `engine` package is the `EntryPoint` into the engine. This is where you'll "run" your game. The `ps1` package makes it easier to write PS1 Source Ports. In the future more console packages will be provided. 
+**A:** Fork the project, and then work inside it. Create a package in the `upf-core` project, and keep all your code in there. The `Game.java` class in the `engine` package is the `EntryPoint` into the engine. This is where you'll "run" your game. The `ps1`, `ps2`, and `gba` packages makes it easier to write Native Source Ports. In the future more console packages will be provided. 
 
 **Q:** Is this an emulator?
 
-**A:** No. The `ps1` package is sort of a hardware emulator, but there isn't a CPU emulator. So you couldn't play ps1 games with UPF. The project is used for creating source ports of console games. You could also use it to write a game as UPF provides Input, Graphics, and Audio. 
+**A:** No. The `ps1`, `ps2`, `gba` packages are sort of a hardware emulators, but there isn't a CPU emulator for any of them. So you couldn't play any games with UPF. The project is used for creating source ports of console games. You could also use it to write a game as UPF provides Input, Graphics, and Audio. 
 
 **Q:** Does this work on Windows or Mac?
 
@@ -85,3 +99,4 @@ Run `./upf-core/build/install/<appname>/bin/<appname>`
 # Projects Utilizing UPF
 
 - [Mitochondrial Engine](https://github.com/CaptainSly/Mitochondrial-Engine)
+- [Blazing Medal Engine](https://github.com/CaptainSly/Blazing-Medal-Engine)
