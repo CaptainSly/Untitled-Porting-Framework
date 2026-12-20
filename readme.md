@@ -46,6 +46,7 @@ The `ps1` and `ps2` packages both contain a class called `DiscFileSystem` one ta
 # TODO 
 - [] Abstract the DiscFileSystem. It's literally the same thing for both PS1/PS2, just the loader is different.
 - [] Figure out whether the Wayland Window bug is only on my machine personally, or affects everyone.
+- [] Add ImGui Support for debugging. Long overdo. 
 
 # Porting
 
