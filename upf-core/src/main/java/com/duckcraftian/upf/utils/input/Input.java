@@ -1,4 +1,4 @@
-package com.duckcraftian.upf.utils;
+package com.duckcraftian.upf.utils.input;
 
 public class Input {
 

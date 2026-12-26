@@ -1,6 +1,6 @@
 package com.duckcraftian.upf.gba;
 
-import com.duckcraftian.upf.utils.Input;
+import com.duckcraftian.upf.utils.input.Input;
 
 import static org.lwjgl.sdl.SDLScancode.*;
 
@@ -15,6 +15,8 @@ public class GBAPad {
     public static final int DPAD_LEFT = 0x020;
     public static final int DPAD_UP = 0x040;
     public static final int DPAD_DOWN = 0x080;
+
+    public static final int DPAD_ANY = DPAD_RIGHT | DPAD_LEFT | DPAD_UP | DPAD_DOWN;
 
     public static final int BUTTON_R = 0x100;
     public static final int BUTTON_L = 0x200;
