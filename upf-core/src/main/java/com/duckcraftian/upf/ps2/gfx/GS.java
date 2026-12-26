@@ -92,7 +92,6 @@ public class GS {
         triangles.add(a);
         triangles.add(b);
         triangles.add(c);
-        Logger.debug("GS | Triangle: [" + describe(a) + "], [" + describe(b) + "], [" + describe(c) + "]");
     }
 
     private String describe(GSVertex vertex) {

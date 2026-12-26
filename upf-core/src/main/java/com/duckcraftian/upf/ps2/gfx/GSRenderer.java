@@ -28,7 +28,7 @@ public class GSRenderer implements IDisposable {
         batch = new GSBatch();
         colorShader = new ShaderProgram("shaders/ps2/gs_color");
         blitShader = new ShaderProgram("shaders/ps2/gs_blit");
-        frame = new Framebuffer(SCREEN_WIDTH, SCREEN_HEIGHT, GL_NEAREST, GL_NEAREST, GL_RGBA8, false);
+        frame = new Framebuffer(SCREEN_WIDTH, SCREEN_HEIGHT, GL_NEAREST, GL_NEAREST, GL_RGBA8, true);
         screen = new FramebufferQuad(frame);
     }
 
@@ -42,17 +42,23 @@ public class GSRenderer implements IDisposable {
             verts[at] = vertex.getX();
             verts[at + 1] = vertex.getY();
             verts[at + 2] = (int) vertex.getRgbaq();
+            verts[at + 3] = (int) vertex.getZ();
         }
 
         batch.upload(verts);
     }
 
     public void onRender() {
+        glClearDepth(0.0f);
         screen.begin();
+        glEnable(GL_DEPTH_TEST);
+        glDepthFunc(GL_GEQUAL);
         colorShader.begin();
         batch.draw();
         colorShader.end();
+        glDisable(GL_DEPTH_TEST);
         screen.end();
+        glClearDepth(1.0f);
 
         int windowWidth = UPF.WINDOW.getWindowWidth();
         int windowHeight = UPF.WINDOW.getWindowHeight();

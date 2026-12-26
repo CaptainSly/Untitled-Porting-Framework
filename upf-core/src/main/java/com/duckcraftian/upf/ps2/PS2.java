@@ -15,7 +15,15 @@ public class PS2 {
     public static final int OP_STCYCL = 0x01;
     public static final int OP_OFFSET = 0x02;
     public static final int OP_BASE = 0x03;
+    public static final int OP_STMOD = 0x05;
+    public static final int OP_MSKPATH3 = 0x06;
+    public static final int OP_MARK = 0x07;
+    public static final int OP_FLUSHE = 0x10;
+    public static final int OP_FLUSH = 0x11;
+    public static final int OP_FLUSHA = 0x13;
     public static final int OP_MSCAL = 0x14;
+    public static final int OP_MSCALF = 0x15;
+    public static final int OP_MSCNT = 0x17;
     public static final int OP_STMASK = 0x20;
     public static final int OP_STROW = 0x30;
     public static final int OP_MPG = 0x4A;
@@ -40,7 +48,6 @@ public class PS2 {
     public static final int OP_B = 0x20;
     public static final int OP_JR = 0x24;
     public static final int OP_SUB = 0x2c;
-    public static final int OP_MADDz = 0x0A;
     public static final int OP_LQ = 0x00;
     public static final int OP_IBNE = 0x29;
     public static final int OP_IBLTZ = 0x2C;
@@ -52,11 +59,6 @@ public class PS2 {
     public static final int OP_IADDI = 0xB2;
     public static final int OP_XTOP = 0x128;
     public static final int OP_XGKICK = 0x12C;
-    public static final int OP_MULAx = 0x58;
-    public static final int OP_MADDAy = 0x49;
-    public static final int OP_MADDAz = 0x4A;
-    public static final int OP_MADDw = 0x0B;
-    public static final int OP_MAXx = 0x10;
     public static final int OP_MULq = 0x1C;
     public static final int OP_MINIi = 0x1F;
     public static final int OP_MADDq = 0x21;
@@ -64,12 +66,58 @@ public class PS2 {
     public static final int OP_MUL = 0x2A;
     public static final int OP_FTOI0 = 0x54;
     public static final int OP_FTOI4 = 0x55;
-    public static final int OP_MULAz = 0x5A;
     public static final int OP_CLIP = 0x5F;
     public static final int OP_MULA = 0x6A;
     public static final int OP_ISW = 0x05;
     public static final int OP_DIV = 0xF8;
     public static final int OP_MFIR = 0xFD;
+    public static final int OP_FCSET = 0x11;
+    public static final int OP_FCAND = 0x12;
+    public static final int OP_FMAND = 0x1A;
+    public static final int OP_FCGET = 0x1C;
+    public static final int OP_WAITQ = 0xFB;
+    public static final int OP_MFP = 0x124;
+    public static final int OP_ERSADD = 0x131;
+    public static final int OP_ERCPR = 0x13A;
+    public static final int OP_WAITP = 0x13B;
+    public static final int OP_ISUBIU = 0x09;
+    public static final int OP_BAL = 0x21;
+    public static final int OP_JALR = 0x25;
+    public static final int OP_IBEQ = 0x28;
+    public static final int OP_IBGTZ = 0x2D;
+    public static final int OP_IBLEZ = 0x2E;
+    public static final int OP_IBGEZ = 0x2F;
+    public static final int OP_IAND = 0xB4;
+    public static final int OP_IOR = 0xB5;
+    public static final int OP_MOVE = 0xF0;
+    public static final int OP_MR32 = 0xF1;
+    public static final int OP_MTIR = 0xFC;
+    public static final int OP_ILWR = 0xFE;
+
+    // Op Families
+    public static final int OP_ADDbc = 0x00;
+    public static final int OP_SUBbc = 0x04;
+    public static final int OP_MADDbc = 0x08;
+    public static final int OP_MSUBbc = 0x0C;
+    public static final int OP_MAXbc = 0x10;
+    public static final int OP_MINIbc = 0x14;
+    public static final int OP_MULbc = 0x18;
+    public static final int OP_ADDAbc = 0x40;
+    public static final int OP_MADDAbc = 0x48;
+    public static final int OP_MULAbc = 0x58;
+
+    // Singles
+    public static final int OP_ADDq = 0x20;
+    public static final int OP_ADDi = 0x22;
+    public static final int OP_ADD = 0x28;
+    public static final int OP_MSUB = 0x2D;
+    public static final int OP_OPMSUB = 0x2E;
+    public static final int OP_ITOF0 = 0x50;
+    public static final int OP_ABS = 0x5D;
+    public static final int OP_ADDAi = 0x62;
+    public static final int OP_MADDAi = 0x63;
+    public static final int OP_MADDA = 0x69;
+    public static final int OP_OPMULA = 0x6E;
 
     // GS OpCodes
     public static final int GS_PRIM = 0x00;

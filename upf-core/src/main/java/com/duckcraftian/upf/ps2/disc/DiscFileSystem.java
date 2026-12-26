@@ -192,6 +192,6 @@ public class DiscFileSystem implements IDisposable {
 
     @Override
     public void onDispose() {
-
+        disc.onDispose();
     }
 }

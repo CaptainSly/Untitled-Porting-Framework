@@ -10,6 +10,11 @@ public class DataTypeHelper {
         return String.valueOf(chars);
     }
 
+    public static float floatLE(byte[] buffer, int offset) {
+        int raw = s32LE(buffer, offset);
+        return Float.intBitsToFloat(raw);
+    }
+
     public static int u8(byte[] buffer, int offset) {
         return buffer[offset] & 0xFF;
     }

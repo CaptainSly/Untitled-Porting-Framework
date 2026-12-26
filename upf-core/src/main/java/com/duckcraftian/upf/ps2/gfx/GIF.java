@@ -85,7 +85,6 @@ public class GIF {
             }
         }
 
-        Logger.debug("GIF | Packet - start: 0x" + Integer.toHexString(firstQuad) + ", Quads: " + used);
         return used;
     }
 

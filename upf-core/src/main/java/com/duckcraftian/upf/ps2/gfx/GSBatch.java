@@ -10,7 +10,7 @@ import static org.lwjgl.opengl.GL30.*;
 
 public class GSBatch implements IDisposable {
 
-    public static final int INTS_PER_VERTEX = 3;
+    public static final int INTS_PER_VERTEX = 4;
 
     private int vao;
     private int vbo;
@@ -27,6 +27,8 @@ public class GSBatch implements IDisposable {
         glVertexAttribIPointer(0, 2, GL_INT, stride, 0);
         glEnableVertexAttribArray(1);
         glVertexAttribIPointer(1, 1, GL_INT, stride, 8);
+        glEnableVertexAttribArray(2);
+        glVertexAttribIPointer(2, 1, GL_INT, stride, 12);
 
         glBindBuffer(GL_ARRAY_BUFFER, 0);
         glBindVertexArray(0);

@@ -48,7 +48,6 @@ public class VIF {
                     tops = base;
                 }
                 case OP_BASE -> base = imm & 0x3FF;
-                case OP_MSCAL -> startProgram(imm);
                 case OP_STMASK -> {
                     mask = s32LE(buf, cursor);
                     cursor += 4;
@@ -59,13 +58,22 @@ public class VIF {
                         cursor += 4;
                     }
                 }
+                case OP_STMOD -> {
+                    int mode = (imm & 3);
+                    if (mode != 0)
+                        Logger.error("Unimplemented STMOD mode: " + mode + ", offset CommandAt: " + commandAt);
+                }
                 case OP_STCOL -> {
                     for (int i = 0; i < 4; i++) {
                         column[i] = s32LE(buf, cursor);
                         cursor += 4;
                     }
                 }
+                case OP_MSCNT -> startProgram(vu.getResumeSlot());
                 case OP_MPG -> cursor = mpg(buf, cursor, num, imm);
+                case OP_FLUSHE, OP_FLUSH, OP_FLUSHA, OP_MARK, OP_MSKPATH3 -> {
+                }
+                case OP_MSCAL, OP_MSCALF -> startProgram(imm);
                 case UPF_OP_UNPACK -> {
                     cursor = unpack(buf, cursor, opcode, num, imm);
                     if (cursor == -1) return commandAt;
@@ -200,7 +208,6 @@ public class VIF {
         else tops = base;
 
         int executed = vu.run(startSlot);
-        Logger.debug("MSCAL " + startSlot + " - TOP: 0x" + Integer.toHexString(vu.getTop()) + " Executed: " + executed);
     }
 
     public VU getVU() {
