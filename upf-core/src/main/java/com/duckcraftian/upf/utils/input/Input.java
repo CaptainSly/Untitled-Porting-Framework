@@ -168,6 +168,8 @@ public class Input {
         scrollDeltaY += y;
     }
 
+    public static Controller[] getControllers() { return controllers; }
+
     public static byte[] getCurrentKeys() {
         return currentKeys;
     }

@@ -1,8 +1,6 @@
 package com.duckcraftian.upf.ps1;
 
 import com.duckcraftian.upf.utils.input.Input;
-import org.lwjgl.sdl.SDLGamepad;
-import org.tinylog.Logger;
 
 import static org.lwjgl.sdl.SDLGamepad.*;
 import static org.lwjgl.sdl.SDLScancode.*;

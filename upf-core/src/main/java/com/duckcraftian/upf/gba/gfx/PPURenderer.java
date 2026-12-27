@@ -196,7 +196,7 @@ public class PPURenderer implements IDisposable {
             for (int n = 0; n < 4; n++) {
                 int cnt = PPU.read(REG_BG0CNT + n * 2);
                 boolean enabled = ((dispcnt & (DISPCNT_BG0_ON << n)) != 0);
-                if (enabled && (cnt & 0xC080) != 0 && !warnedBg) {
+                if (enabled && (cnt & 0xC000) != 0 && !warnedBg) {
                     Logger.error("cnt: " + cnt);
                     warnedBg = true;
                 }

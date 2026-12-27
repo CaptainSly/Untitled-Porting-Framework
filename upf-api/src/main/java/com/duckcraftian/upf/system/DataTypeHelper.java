@@ -10,6 +10,12 @@ public class DataTypeHelper {
         return String.valueOf(chars);
     }
 
+    public static int asShort(int value) {
+        int low = value & 0xFFFF;
+        if (low >= 0x8000) low -= 0x10000;
+        return low;
+    }
+
     public static float floatLE(byte[] buffer, int offset) {
         int raw = s32LE(buffer, offset);
         return Float.intBitsToFloat(raw);

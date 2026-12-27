@@ -5,6 +5,7 @@ import com.duckcraftian.upf.engine.Game;
 import com.duckcraftian.upf.system.event.EventBus;
 import com.duckcraftian.upf.system.registries.PluginRegistryManager;
 import com.duckcraftian.upf.system.registries.RegistryManager;
+import com.duckcraftian.upf.utils.input.Controller;
 import com.duckcraftian.upf.utils.input.Input;
 import com.google.gson.GsonBuilder;
 import org.lwjgl.opengl.GL;
@@ -129,6 +130,17 @@ public class Engine {
                     boolean wasAdded = type == SDL_EVENT_GAMEPAD_ADDED;
 
                     if (wasAdded) {
+                        int count = 0;
+                        for (Controller c : Input.getControllers())
+                            if (c != null) count++;
+
+                        if (count == 4) {
+                            Logger.debug("5th controller tried connecting. Ignoring");
+                            long gamepad = SDLGamepad.SDL_OpenGamepad(deviceEvent.which());
+                            SDLGamepad.SDL_CloseGamepad(gamepad);
+                            return;
+                        }
+
                         long gamepad = SDLGamepad.SDL_OpenGamepad(deviceEvent.which());
                         int gamepadId = SDLGamepad.SDL_GetGamepadID(gamepad);
                         int gamepadType = SDLGamepad.SDL_GetGamepadType(gamepad);
