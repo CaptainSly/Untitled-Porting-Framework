@@ -70,6 +70,96 @@ public class Utils {
         return result;
     }
 
+    public static <T extends Object> int indexOf(T[] array, T value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i].equals(value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(int[] array, int value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(boolean[] array, boolean value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(long[] array, long value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(double[] array, double value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(float[] array, float value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(short[] array, short value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(byte[] array, byte value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static int indexOf(char[] array, char value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] == (value)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
     public static int[] intListToArray(List<Integer> values) {
         int[] result = new int[values.size()];
         for (int i = 0; i < values.size(); i++)

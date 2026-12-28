@@ -11,16 +11,47 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.LinkedHashMap;
-import java.util.List;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class UPDHSerializer {
 
     public static final int VERSION = 1;
 
     public static final byte[] MAGIC_BYTES = {'U', 'P', 'D', 'H'};
+
+    public static final ConcurrentHashMap<Path, HashMap<String, long[]>> TOC_CACHE = new ConcurrentHashMap<>();
+
+    public static HashMap<String, long[]> readTOC(RandomAccessFile raf) throws IOException {
+        // Read Header
+        byte[] magic = new byte[MAGIC_BYTES.length];
+        raf.readFully(magic);
+
+        if (!Arrays.equals(MAGIC_BYTES, magic))
+            throw new RuntimeException("Not a UPDH File, got the magic bytes: " + MAGIC_BYTES);
+
+        int version = raf.readInt();
+        if (version != VERSION)
+            throw new RuntimeException("Version Mismatch. Looking for Version: " + VERSION + " got Version: " + version + " instead");
+
+        int count = raf.readInt();
+        HashMap<String, long[]> rows = new HashMap<>();
+        long running = 0;
+
+        for (int i = 0; i < count; i++) {
+            String key = raf.readUTF();
+            long size = raf.readLong();
+            long compressed = raf.readLong();
+            rows.put(key, new long[]{running, size, compressed});
+            running += compressed;
+        }
+
+        long dataStart = raf.getFilePointer();
+        for (long[] row : rows.values())
+            row[0] += dataStart;
+
+        return rows;
+    }
 
     public static LinkedHashMap<String, byte[]> read(Path file) throws IOException {
         LinkedHashMap<String, byte[]> entries = new LinkedHashMap<>();
@@ -79,6 +110,8 @@ public class UPDHSerializer {
     }
 
     public static void write(Path file, LinkedHashMap<String, byte[]> entries) {
+        TOC_CACHE.remove(file);
+
         List<DataEntry> compressedEntries = getCompressedEntries(entries.values().stream().toList());
         List<String> keys = entries.keySet().stream().toList();
 
@@ -109,46 +142,21 @@ public class UPDHSerializer {
 
     public static byte[] getStreamedData(Path file, String key) throws IOException {
         try (RandomAccessFile raf = new RandomAccessFile(file.toFile(), "r")) {
-            byte[] magic = new byte[MAGIC_BYTES.length];
-            raf.readFully(magic);
+            HashMap<String, long[]> rows = TOC_CACHE.get(file);
 
-            if (!Arrays.equals(MAGIC_BYTES, magic))
-                throw new RuntimeException("Not a UPDH File");
-
-            int version = raf.readInt();
-            if (version != VERSION)
-                throw new RuntimeException("Version Mismatch! Expected: " + VERSION + " Got: " + version + " instead");
-
-            int entryCount = raf.readInt();
-
-            long runningTotal = 0;
-            long wantedStart = -1;
-            long wantedSize = 0;
-            long wantedCompressed = 0;
-
-            for (int i = 0; i < entryCount; i++) {
-                String k = raf.readUTF();
-                long size = raf.readLong();
-                long compressedSize = raf.readLong();
-
-                if (k.equals(key)) {
-                    wantedStart = runningTotal;
-                    wantedSize = size;
-                    wantedCompressed = compressedSize;
-                }
-
-                runningTotal += compressedSize;
+            if (rows == null) {
+                rows = readTOC(raf);
+                TOC_CACHE.put(file, rows);
             }
 
-            if (wantedStart == -1)
-                throw new RuntimeException("Key: " + key + ", doesn't exist in file");
+            long[] row = rows.get(key);
+            if (row == null) throw new RuntimeException("Key Does not exist: " + key);
 
-            long dataStart = raf.getFilePointer();
-            raf.seek(dataStart + wantedStart);
-
-            byte[] compressed = new byte[(int) wantedCompressed];
+            raf.seek(row[0]);
+            byte[] compressed = new byte[(int) row[2]];
             raf.readFully(compressed);
-            return decompressData(new DataEntry(wantedSize, wantedCompressed, compressed));
+
+            return decompressData(new DataEntry(row[1], row[2], compressed));
         }
     }
 
