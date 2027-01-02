@@ -1,5 +1,7 @@
 package com.duckcraftian.upf.nds;
 
+import com.duckcraftian.upf.nds.gfx.NDS2DEngine;
+
 public class NDS {
 
     // File System
@@ -11,5 +13,9 @@ public class NDS {
     public static final int FAT_OFFSET_FIELD = 0x48;
     public static final int FAT_SIZE_FIELD = 0x4C;
     public static final int ROOT_DIR_ID = 0xF000;
+
+    // NDS Hardware
+    public static final NDS2DEngine ENGINE_A = new NDS2DEngine();
+    public static final NDS2DEngine ENGINE_B = new NDS2DEngine();
 
 }
